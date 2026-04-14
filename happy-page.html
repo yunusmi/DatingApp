@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ураааа! 💕</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <div class="hearts-bg" id="hearts-bg"></div>
+    <div class="confetti" id="confetti"></div>
+
+    <div class="container fade-in">
+      <div class="message-container">
+        <div class="message happy-text">Тогда жду не дождусь! 💕</div>
+      </div>
+
+      <div class="image-container">
+        <img src="../gifs/happy.gif" width="300" class="bounce" />
+      </div>
+
+      <div class="message-container">
+        <div class="sub-message">Ты самая лучшая ✨</div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Extra confetti hearts on happy page
+      function createConfettiHeart() {
+        const heart = document.createElement('div');
+        heart.innerHTML = ['💕', '💖', '💗', '✨', '🌸', '💜'][Math.floor(Math.random() * 6)];
+        heart.style.position = 'fixed';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = '-5vh';
+        heart.style.fontSize = Math.random() * 20 + 16 + 'px';
+        heart.style.pointerEvents = 'none';
+        heart.style.zIndex = '1000';
+        heart.style.animation = `confetti-fall ${Math.random() * 3 + 3}s linear forwards`;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+
+      // Burst of confetti
+      for (let i = 0; i < 20; i++) {
+        setTimeout(createConfettiHeart, i * 150);
+      }
+      // Then continuous gentle rain
+      setInterval(createConfettiHeart, 500);
+    </script>
+  </body>
+</html>
